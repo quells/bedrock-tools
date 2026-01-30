@@ -7,7 +7,7 @@ Go examples for working with AWS Bedrock, demonstrating text embeddings and conv
 This repository contains two example applications:
 
 1. **Text Embedding** - Convert text to vector embeddings using Amazon Titan
-2. **Tool Use** - Multi-turn conversations with Claude models that can call functions
+2. **Tool Use** - Multi-turn conversations with AI models that can call functions
 
 ## Prerequisites
 
@@ -41,7 +41,7 @@ Run a multi-turn conversation where the AI can invoke tools:
 go run cmd/tool-use/main.go
 ```
 
-This demonstrates an agentic pattern where Claude answers questions by calling available functions:
+This demonstrates an agentic pattern where the AI answers questions by calling available functions:
 - `get_user` - Retrieve user information by ID
 - `get_user_orders` - Get order history for a user
 - `eval_js` - Execute JavaScript code in a sandboxed environment
@@ -61,10 +61,10 @@ cfg, err := config.LoadDefaultConfig(context.Background(),
 
 ### Model Selection
 
-The tool-use example supports multiple Claude models. Change the `modelID` variable in `cmd/tool-use/main.go`:
+The tool-use example supports multiple models including GPT-OSS and Qwen variants. Change the `modelID` variable in `cmd/tool-use/main.go`:
 
 ```go
-modelID := "us.anthropic.claude-3-7-sonnet-20250219-v3:0"
+modelID := "your-model-id-here"
 ```
 
 ### Embedding Dimensions
@@ -88,12 +88,12 @@ The embedding example sends text to Bedrock's `InvokeModel` API with the Titan E
 
 The tool-use example implements an agentic loop:
 
-1. Send a message to Claude with available tool definitions
-2. Claude responds with either text or tool invocation requests
+1. Send a message to the AI model with available tool definitions
+2. The model responds with either text or tool invocation requests
 3. Execute requested tools locally and return results
-4. Continue conversation until Claude provides a final answer
+4. Continue conversation until the model provides a final answer
 
-Tools are defined with JSON Schema, allowing Claude to understand their parameters and when to use them.
+Tools are defined with JSON Schema, allowing the model to understand their parameters and when to use them.
 
 ## Project Structure
 
@@ -120,5 +120,4 @@ See LICENSE file for details.
 ## Additional Resources
 
 - [AWS Bedrock Documentation](https://docs.aws.amazon.com/bedrock/)
-- [Anthropic Claude Documentation](https://docs.anthropic.com/)
 - [AWS SDK for Go v2](https://aws.github.io/aws-sdk-go-v2/)
